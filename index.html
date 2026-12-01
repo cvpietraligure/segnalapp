@@ -607,7 +607,7 @@
                         currentRole = operator.role;
                         currentUserName = operator.name;
                         const pushButton = document.getElementById('push-enable-btn');
-                        if (pushButton) pushButton.classList.toggle('hidden', operator.role !== 'incaricato');
+                        if (pushButton) pushButton.classList.remove('hidden');
                         activateOperatorView();
                         subscribeTickets();
                     } else {
@@ -670,7 +670,7 @@
                 const user = auth?.currentUser;
                 const email = (user?.email || '').toLowerCase();
                 const operator = OPERATOR_ACCOUNTS[email];
-                if (!user || !operator || operator.role !== 'incaricato' || !user.emailVerified) {
+                if (!user || !operator || !user.emailVerified) {
                     alert('Questa funzione è disponibile soltanto per gli incaricati autorizzati.'); return;
                 }
                 if (!('serviceWorker' in navigator) || !('Notification' in window)) {
